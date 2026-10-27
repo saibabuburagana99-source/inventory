@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Staff Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background: linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+            url("{% static 'images/staff-bg.png' %}") no-repeat center center fixed;
+
+            background-size: cover;
+        }
+
+        /* Center Layout */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Glass Card */
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+
+            padding: 40px;
+            width: 360px;
+
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+
+            color: white;
+            text-align: center;
+        }
+
+        /* Inputs */
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+
+            border: none;
+            border-radius: 6px;
+        }
+
+        /* Staff Theme Button (Orange) */
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+
+            background: #e67e22;
+            border: none;
+            color: white;
+
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-box button:hover {
+            background: #ca6f1e;
+        }
+
+        /* Links */
+        .login-box a {
+            color: #ffe0b2;
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .alert-success {
+            background: rgba(46, 204, 113, 0.2);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        /* Home Button */
+        .home-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-btn:hover {
+            background: rgba(255,255,255,0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <div class="login-box">
+
+        <a href="/" class="home-btn">🏠 Home</a>
+
+        <h2>Staff Login</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="{% url 'register' %}">Register New Staff</a>
+
+    </div>
+</div>
+
+</body>
+</html>

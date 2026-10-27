@@ -1,0 +1,135 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ADMIN ONLY BACKGROUND -->
+<style>
+.main-content {
+    position: relative;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.5)
+    ),
+    url("{% static 'images/admin-dashboard-bg.png' %}") no-repeat center center;
+
+    background-size: cover;
+}
+
+/* Fix spacing so bg visible */
+.main-content > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Card fix */
+.card{
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(5px);
+}
+
+/* Alerts */
+.alert{
+    background: rgba(255,255,255,0.95);
+}
+</style>
+
+<h2 style="margin-bottom:25px; color:white;">📊 Admin Dashboard</h2>
+
+<div class="cards">
+
+    <div class="card" style="border-top:4px solid #3498db;">
+        <h3>📦 Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #9b59b6;">
+        <h3>🚚 Total Suppliers</h3>
+        <p>{{ total_suppliers }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #f39c12;">
+        <h3>🛒 Total Purchases</h3>
+        <p>{{ total_purchases }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #2ecc71;">
+        <h3>💰 Total Sales</h3>
+        <p>{{ total_sales }}</p>
+    </div>
+
+</div>
+
+
+<div class="cards">
+
+    <div class="card" style="border-top:4px solid #1abc9c;">
+        <h3>📅 Today's Sales</h3>
+        <p>{{ today_sales }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #e67e22;">
+        <h3>👥 Pending Users</h3>
+        <p>{{ pending_users }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #e74c3c;">
+        <h3>⚠ Low Stock Alerts</h3>
+        <p>{{ low_stock_count }}</p>
+    </div>
+
+    <div class="card" style="border-top:4px solid #7f8c8d;">
+        <h3>⏳ Expired Products</h3>
+        <p>{{ expired_count }}</p>
+    </div>
+
+</div>
+
+
+<div class="alert">
+    <h3>⚠ Low Stock Products</h3>
+
+    {% if low_stock_products %}
+    <ul>
+        {% for product in low_stock_products %}
+        <li>{{ product.name }} - {{ product.quantity }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No low stock products</p>
+    {% endif %}
+</div>
+
+
+<div class="alert">
+    <h3>⏳ Expired Products</h3>
+
+    {% if expired_products %}
+    <ul>
+        {% for product in expired_products %}
+        <li>{{ product.name }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No expired products</p>
+    {% endif %}
+</div>
+
+
+<div class="alert">
+    <h3>🔥 Top Selling Products</h3>
+
+    {% if top_products %}
+    <ul>
+        {% for p in top_products %}
+        <li>{{ p.product__name }} - {{ p.total_sold }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No sales data</p>
+    {% endif %}
+</div>
+
+{% endblock %}

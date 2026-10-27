@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>User Registration</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <header>
+        Supermarket Product Supply and Management System
+    </header>
+
+    <div class="container">
+
+        <h2>User Registration</h2>
+
+        {% if message %}
+        <div class="alert-success">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <form method="post" onsubmit="return validatePhone() && validateDOB()">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="text" name="phone" maxlength="10" pattern="[0-9]{10}"
+                placeholder="Phone Number: Enter valid 10 digit number" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" max="{{ today }}" required>
+
+            <br>
+
+            <!-- GENDER FIELD -->
+            <div class="form-group">
+                <label>Gender</label>
+
+                <div class="gender-group">
+
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="Male" required>
+                        Male
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="Female">
+                        Female
+                    </label>
+
+                </div>
+            </div>
+
+            <br><br>
+
+            <label>Select Role</label>
+
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="manager">Manager</option>
+                <option value="staff">Staff</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <br>
+
+        <a href="{% url 'manager_login' %}">Manager Login</a>
+        <a href="{% url 'staff_login' %}">Staff Login</a>
+
+    </div>
+
+
+    <script>
+        function validatePhone() {
+            let phone = document.querySelector('[name="phone"]').value;
+
+            if (phone.length != 10 || isNaN(phone)) {
+                alert("Invalid number (must be exactly 10 digits)");
+                return false;
+            }
+            return true;
+        }
+
+        function validateDOB() {
+            let dob = new Date(document.querySelector('[name="dob"]').value);
+            let today = new Date();
+
+            if (dob > today) {
+                alert("Date of birth cannot be in the future");
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

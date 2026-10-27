@@ -1,0 +1,30 @@
+{% extends "base_staff.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Add Sale</h2>
+
+{% if error %}
+    <div class="alert-error">
+        {{ error }}
+    </div>
+{% endif %}
+
+<div class="container">
+
+<form method="post">
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="form-actions">
+    <button type="submit">Save Sale</button>
+    <a href="{% url 'sale_list' %}" class="cancel-btn">Cancel</a>
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

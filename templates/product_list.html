@@ -1,0 +1,42 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+
+<h2>Product List</h2>
+
+<div style="margin-bottom:20px;">
+<a href="/inventory/products/add/" class="btn">Add Product</a>
+</div>
+
+<table class="table">
+
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Brand</th>
+<th>Quantity</th>
+<th>Expiry</th>
+<th>Actions</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+<td>{{ product.name }}</td>
+<td>{{ product.category }}</td>
+<td>{{ product.brand }}</td>
+<td>{{ product.quantity }}</td>
+<td>{{ product.expiry_date }}</td>
+
+<td>
+<a href="/inventory/products/edit/{{ product.id }}/" class="btn btn-edit">Edit</a> 
+<a href="/inventory/products/delete/{{ product.id }}/"
+   onclick="return confirm('Delete this product?')" class="btn btn-delete">Delete</a> 
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

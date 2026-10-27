@@ -1,0 +1,39 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Purchase Report</h2>
+
+<div class="report-actions">
+
+<a href="?download=pdf" class="btn btn-pdf">Download PDF</a> 
+<a href="?download=excel" class="btn btn-excel" >Download Excel</a>
+
+</div>
+
+<table class="table">
+
+<tr>
+<th>Product</th>
+<th>Supplier</th>
+<th>Quantity</th>
+<th>Date</th>
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{ purchase.product.name }}</td>
+<td>{{ purchase.supplier.name }}</td>
+<td>{{ purchase.quantity }}</td>
+<td>{{ purchase.purchase_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

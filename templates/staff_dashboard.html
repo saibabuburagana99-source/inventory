@@ -1,0 +1,202 @@
+{% extends "base_staff.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.main {
+    position: relative;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.5)
+    ),
+    url("{% static 'images/staff-dashboard-bg.png' %}") no-repeat center center;
+
+    background-size: cover;
+}
+
+/* Title */
+h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin: 0;
+    color: #555;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #e67e22;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+}
+
+table th {
+    background: #e67e22;
+    color: white;
+    padding: 12px;
+}
+
+table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* Chart */
+canvas {
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+</style>
+
+<h2>🟠 Staff Dashboard</h2>
+
+<!-- ✅ EXISTING CARDS -->
+<div class="cards">
+
+<div class="card">
+<h3>📅 Today's Sales</h3>
+<p>{{ today_sales }}</p>
+</div>
+
+<div class="card">
+<h3>💰 Total My Sales</h3>
+<p>{{ sales.count }}</p>
+</div>
+
+<div class="card">
+<h3>💵 Total Revenue</h3>
+<p>₹ {{ total_revenue|floatformat:2 }}</p>
+</div>
+
+</div>
+
+<!-- ✅ NEW REVENUE CARDS -->
+<div class="cards">
+
+<div class="card">
+<h3>📅 Daily Revenue</h3>
+<p>₹ {{ daily_revenue|default:0 }}</p>
+</div>
+
+<div class="card">
+<h3>📊 Weekly Revenue</h3>
+<p>₹ {{ weekly_revenue|default:0 }}</p>
+</div>
+
+<div class="card">
+<h3>📆 Monthly Revenue</h3>
+<p>₹ {{ monthly_revenue|default:0 }}</p>
+</div>
+
+</div>
+
+<!-- ✅ BAR GRAPH -->
+<h3 style="color:white;">📊 Revenue Summary</h3>
+<canvas id="revenueBarChart"></canvas>
+
+<!-- ✅ RECENT SALES -->
+<h3 style="color:white; margin-top:20px;">📋 Recent Sales</h3>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+
+{% for sale in sales|slice:":5" %}
+
+<tr>
+<td>{{ sale.product.name }}</td>
+<td>{{ sale.quantity_sold }}</td>
+<td>{{ sale.customer_name }}</td>
+<td>{{ sale.sale_date }}</td>
+<td>{{ sale.price }}</td>
+<td><b>{{ sale.total_price }}</b></td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">No sales recorded yet</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<!-- ✅ Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ✅ BAR GRAPH SCRIPT -->
+<script>
+const ctx = document.getElementById('revenueBarChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Daily', 'Weekly', 'Monthly'],
+        datasets: [{
+            label: 'Revenue (₹)',
+            data: [
+                {{ daily_revenue|default:0 }},
+                {{ weekly_revenue|default:0 }},
+                {{ monthly_revenue|default:0 }}
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

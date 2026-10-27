@@ -1,0 +1,34 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+
+<h2>Stock Adjustment</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Product</label>
+<select name="product">
+{% for product in products %}
+<option value="{{ product.id }}">
+{{ product.name }} (Stock: {{ product.quantity }})
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<label>Adjustment (+/-)</label>
+<input type="number" name="adjustment" required>
+
+<br><br>
+
+<label>Reason</label>
+<input type="text" name="reason">
+
+<br><br>
+
+<button type="submit">Adjust Stock</button>
+
+</form>
+
+{% endblock %}

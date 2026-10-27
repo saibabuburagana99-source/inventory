@@ -1,0 +1,66 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Stock Report</h2>
+
+<div class="report-actions">
+
+<a href="?download=pdf" class="btn btn-pdf">Download PDF</a> 
+<a href="?download=excel" class="btn btn-excel">Download Excel</a>
+
+</div>
+
+<h3>Stock Distribution</h3>
+
+<canvas id="stockChart" height="120"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels = {{ labels|safe }};
+const data = {{ data|safe }};
+
+new Chart(document.getElementById("stockChart"),{
+type:"bar",
+data:{
+labels:labels,
+datasets:[{
+label:"Stock Quantity",
+data:data,
+backgroundColor:"#2ecc71"
+}]
+}
+});
+
+</script>
+
+<hr>
+
+<table class="table">
+
+<tr>
+<th>Product</th>
+<th>Category</th>
+<th>Brand</th>
+<th>Quantity</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+<td>{{ product.category }}</td>
+<td>{{ product.brand }}</td>
+<td>{{ product.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

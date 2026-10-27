@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.6)
+    ),
+    url("../images/manager-bg.png") no-repeat center center fixed;
+
+    background-size: cover;
+}
+
+/* Remove default layout influence */
+header, nav, .container {
+    display: none;
+}
+
+/* Center layout */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass card */
+.login-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+
+    padding: 40px;
+    width: 360px;
+
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+
+    color: white;
+    text-align: center;
+}
+
+/* Inputs */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+
+    border: none;
+    border-radius: 6px;
+}
+
+/* Button */
+.login-box button {
+    width: 100%;
+    padding: 12px;
+
+    background: #27ae60;
+    border: none;
+    color: white;
+
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #1e8449;
+}
+
+/* Links */
+.login-box a {
+    color: #d5f5e3;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Messages */
+.alert-success {
+    background: rgba(46, 204, 113, 0.2);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}

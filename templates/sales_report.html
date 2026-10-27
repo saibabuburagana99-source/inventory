@@ -1,0 +1,87 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Sales Report</h2>
+
+<div class="report-actions">
+
+    <a href="?filter=daily" class="btn">Daily</a>
+    <a href="?filter=weekly" class="btn">Weekly</a>
+    <a href="?filter=monthly" class="btn">Monthly</a>
+    <a href="?" class="btn">All</a>
+
+</div>
+
+<div class="report-actions">
+
+    <a href="{% url 'sales_pdf' %}" class="btn">Download PDF</a>
+    <a href="{% url 'sales_excel' %}" class="btn">Download Excel</a>
+
+</div>
+
+<h3>Sales Analytics</h3>
+
+<canvas id="salesChart" height="120"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const labels = {{ labels| safe }};
+    const data = {{ data| safe }};
+
+    const ctx = document.getElementById('salesChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Sales Quantity',
+                data: data,
+                backgroundColor: '#3498db'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+</script>
+
+<hr>
+
+<table class="table">
+
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Customer</th>
+        <th>Sold By</th>
+        <th>Date</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+
+    {% for sale in sales %}
+
+    <tr>
+        <td>{{ sale.product.name }}</td>
+        <td>{{ sale.quantity_sold }}</td>
+        <td>{{ sale.customer_name }}</td>
+        <td>{{ sale.sold_by.username }}</td>
+        <td>{{ sale.sale_date }}</td>
+        <td>{{ sale.price }}</td>
+        <td>{{ sale.total_price }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

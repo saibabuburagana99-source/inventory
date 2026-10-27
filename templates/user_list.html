@@ -1,0 +1,77 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+
+<h2 style="text-align:center">Manage Users</h2>
+
+<div style="margin-bottom:20px;text-align:center;">
+
+<a href="{% url 'user_list' %}" class="btn">All Users</a>
+
+<a href="{% url 'user_list' %}?role=manager" class="btn">Managers</a>
+
+<a href="{% url 'user_list' %}?role=staff" class="btn">Staff</a>
+
+</div>
+
+
+<table class="table">
+
+<tr>
+<th>Username</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Role</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{ user.username }}</td>
+
+<td>{{ user.email }}</td>
+
+<td>{{ user.phone }}</td>
+
+<td>{{ user.role|title }}</td>
+
+<td>
+
+{% if user.is_approved %}
+
+<span class="approved">Approved</span>
+
+{% else %}
+
+<span class="pending">Pending</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if not user.is_approved %}
+
+<a href="{% url 'approve_user' user.id %}" class="approve-btn">
+Approve
+</a>
+
+{% endif %}
+
+<a href="{% url 'delete_user' user.id %}" class="delete-btn">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

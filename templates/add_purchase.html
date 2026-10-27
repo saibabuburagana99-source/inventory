@@ -1,0 +1,20 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Add Purchase</h2>
+
+<div class="container">
+
+<form method="post">
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">Save Purchase</button>
+
+</form>
+
+</div>
+
+{% endblock %}

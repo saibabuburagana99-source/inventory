@@ -1,0 +1,21 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Add / Edit Product</h2>
+
+<div class="container">
+
+<form method="post">
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">Save Product</button>
+
+</form>
+
+</div>
+
+{% endblock %}

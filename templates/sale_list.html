@@ -1,0 +1,90 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Sales Analytics</h2>
+
+<div class="report-actions">
+    <a href="?filter=daily" class="btn">Daily</a> 
+    <a href="?filter=weekly" class="btn">Weekly</a> 
+    <a href="?filter=monthly" class="btn">Monthly</a> 
+    <a href="?" class="btn">All</a>
+</div>
+
+<div class="report-actions">
+    <a href="{% url 'sales_pdf' %}" class="btn">Download PDF</a> 
+    <a href="{% url 'sales_excel' %}" class="btn">Download Excel</a>
+</div>
+
+<canvas id="salesChart" height="120"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = {{ labels|safe }};
+const data = {{ data|safe }};
+
+new Chart(document.getElementById('salesChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Sales Quantity',
+            data: data,
+            backgroundColor: '#3498db'
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+<hr>
+
+<h2>Sales List</h2>
+
+<table class="table">
+<tr>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Customer</th>
+    <th>Sold By</th>
+    <th>Date</th>
+    <th>Price</th>
+    <th>Total</th>
+
+    {% if request.session.role != "staff" %}
+    <th>Actions</th>
+    {% endif %}
+</tr>
+
+{% for sale in sales %}
+<tr>
+    <td>{{ sale.product.name }}</td>
+    <td>{{ sale.quantity_sold }}</td>
+    <td>{{ sale.customer_name }}</td>
+    <td>{{ sale.sold_by.username }}</td>
+    <td>{{ sale.sale_date }}</td>
+    <td>{{ sale.price }}</td>
+    <td>{{ sale.total_price }}</td>
+
+    {% if request.session.role != "staff" %}
+    <td>
+        <a href="{% url 'invoice' sale.id %}">Invoice</a> |
+        <a href="{% url 'edit_sale' sale.id %}">Edit</a> |
+        <a href="{% url 'delete_sale' sale.id %}"
+           onclick="return confirm('Delete this sale?')">Delete</a>
+    </td>
+    {% endif %}
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

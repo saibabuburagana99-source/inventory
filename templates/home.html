@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Supermarket System</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- ICONS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body class="auth-body">
+
+    <header class="main-header">
+        Supermarket Product Supply and Management System
+    </header>
+
+    <div class="home-wrapper">
+
+        <div class="home-box">
+
+            <h1>Welcome</h1>
+
+            <p>
+                Manage supermarket products, suppliers, purchases and sales using a centralized inventory system.
+            </p>
+
+            <hr>
+
+            <h2>Select Login</h2>
+
+            <div class="home-buttons">
+
+                <a href="{% url 'manager_login' %}" class="btn manager">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Manager Login</span>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </a>
+
+                <a href="{% url 'staff_login' %}" class="btn staff">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Staff Login</span>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </a>
+
+                <a href="{% url 'admin_login' %}" class="btn admin">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Admin Login</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

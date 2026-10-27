@@ -1,0 +1,37 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+
+<h2>Product Search</h2>
+
+<form method="get">
+<input type="text" name="q" placeholder="Search by name, brand or barcode">
+<button type="submit">Search</button>
+</form>
+
+<br>
+
+<table class="table">
+
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Brand</th>
+<th>Barcode</th>
+<th>Quantity</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+<td>{{ product.name }}</td>
+<td>{{ product.category }}</td>
+<td>{{ product.brand }}</td>
+<td>{{ product.barcode }}</td>
+<td>{{ product.quantity }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

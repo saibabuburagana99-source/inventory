@@ -1,0 +1,32 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+
+<h2>Purchase List</h2>
+
+<div style="margin-bottom:20px;">
+<a href="/inventory/purchases/add/" class="btn">Add Purchase</a>
+</div>
+
+<table class="table">
+
+<tr>
+<th>Product</th>
+<th>Supplier</th>
+<th>Quantity</th>
+<th>Date</th>
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+<td>{{ purchase.product.name }}</td>
+<td>{{ purchase.supplier.name }}</td>
+<td>{{ purchase.quantity }}</td>
+<td>{{ purchase.purchase_date }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

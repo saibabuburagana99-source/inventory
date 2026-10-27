@@ -1,0 +1,37 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Expiry Report</h2>
+
+<table class="table">
+
+<tr>
+<th>Product</th>
+<th>Expiry Date</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+
+<td style="color:red;">
+{{ product.expiry_date }}
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No expired products</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
