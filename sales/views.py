@@ -4,9 +4,10 @@ from django.db.models import Sum
 from django.db.models.functions import TruncDate
 from django.utils.timezone import now
 from datetime import timedelta
-from django.http import HttpResponse
 
+from django.http import HttpResponse
 import openpyxl
+
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 
